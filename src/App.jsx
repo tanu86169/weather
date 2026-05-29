@@ -4,7 +4,7 @@ import { getThemeByCondition, THEMES } from "./themes";
 import SearchBar from "./components/SearchBar";
 import WeatherCard from "./components/WeatherCard";
 import ForecastCard from "./components/ForecastCard";
-import { getWeather, getForecast } from "./services/weatherService";
+import { getWeather, getForecast } from "./Services/weatherService";
 
 import {
   RainLayer,
