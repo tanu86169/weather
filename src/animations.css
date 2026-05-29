@@ -1,0 +1,203 @@
+/* ===== GLOBAL RESETS & FONTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Mono:wght@300;400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --font-display: 'Outfit', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --transition-theme: background 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  --glass-blur: blur(18px) saturate(160%);
+  --radius-card: 24px;
+  --radius-sm: 14px;
+}
+
+html, body, #root { height: 100%; }
+body { font-family: var(--font-display); overflow-x: hidden; }
+
+/* ===== RAIN DROPS ===== */
+.rain-container {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+}
+.raindrop {
+  position: absolute; top: -20px;
+  width: 2px; border-radius: 100px;
+  background: linear-gradient(to bottom, transparent, rgba(147, 197, 253, 0.8));
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  to { transform: translateY(110vh) translateX(30px); opacity: 0; }
+}
+
+/* ===== SNOWFLAKES ===== */
+.snowflake {
+  position: fixed; top: -20px; color: #fff;
+  pointer-events: none; z-index: 0;
+  animation: snowfall linear infinite;
+  user-select: none; font-size: 1em;
+  filter: blur(0.5px);
+}
+@keyframes snowfall {
+  0%   { transform: translateX(0px) rotate(0deg); opacity: 1; }
+  50%  { transform: translateX(40px) rotate(180deg); }
+  100% { transform: translateX(-10px) translateY(110vh) rotate(360deg); opacity: 0.3; }
+}
+
+/* ===== CLOUDS ===== */
+.cloud-layer {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+}
+.cloud {
+  position: absolute;
+  border-radius: 50px;
+  filter: blur(8px);
+  animation: drift linear infinite;
+}
+@keyframes drift {
+  from { transform: translateX(-250px); }
+  to   { transform: translateX(110vw); }
+}
+
+/* ===== LIGHTNING ===== */
+.lightning-bolt {
+  position: fixed; inset: 0; pointer-events: none; z-index: 1;
+  animation: flash steps(1) infinite;
+  background: transparent;
+}
+@keyframes flash {
+  0%, 92%, 94%, 96%, 100% { background: transparent; }
+  93%, 95% { background: rgba(180, 140, 255, 0.15); }
+}
+.lightning-svg {
+  position: fixed; pointer-events: none; z-index: 1;
+  animation: bolt-appear linear infinite;
+  filter: drop-shadow(0 0 8px #a78bfa);
+}
+@keyframes bolt-appear {
+  0%, 89%, 96%, 100% { opacity: 0; }
+  90%, 95% { opacity: 1; }
+}
+
+/* ===== SUN GLOW ===== */
+.sun-glow {
+  position: fixed; top: -120px; right: -80px;
+  width: 420px; height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(253,230,138,0.55) 0%, rgba(251,191,36,0.2) 45%, transparent 70%);
+  pointer-events: none; z-index: 0;
+  animation: pulse-sun 4s ease-in-out infinite;
+}
+@keyframes pulse-sun {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50%       { transform: scale(1.08); opacity: 1; }
+}
+.sun-rays {
+  position: fixed; top: -140px; right: -100px;
+  width: 460px; height: 460px;
+  border-radius: 50%;
+  background: conic-gradient(
+    transparent 0deg,
+    rgba(253,230,138,0.08) 10deg,
+    transparent 20deg,
+    rgba(253,230,138,0.08) 30deg,
+    transparent 40deg,
+    rgba(253,230,138,0.08) 50deg,
+    transparent 60deg,
+    rgba(253,230,138,0.08) 70deg,
+    transparent 80deg,
+    rgba(253,230,138,0.08) 90deg,
+    transparent 100deg,
+    rgba(253,230,138,0.08) 110deg,
+    transparent 120deg,
+    rgba(253,230,138,0.08) 130deg,
+    transparent 140deg,
+    rgba(253,230,138,0.08) 150deg,
+    transparent 160deg,
+    rgba(253,230,138,0.08) 170deg,
+    transparent 180deg,
+    rgba(253,230,138,0.08) 190deg,
+    transparent 200deg,
+    rgba(253,230,138,0.08) 210deg,
+    transparent 220deg,
+    rgba(253,230,138,0.08) 230deg,
+    transparent 240deg,
+    rgba(253,230,138,0.08) 250deg,
+    transparent 260deg,
+    rgba(253,230,138,0.08) 270deg,
+    transparent 280deg,
+    rgba(253,230,138,0.08) 290deg,
+    transparent 300deg
+  );
+  pointer-events: none; z-index: 0;
+  animation: rotate-rays 20s linear infinite;
+}
+@keyframes rotate-rays { to { transform: rotate(360deg); } }
+
+/* ===== MOON GLOW ===== */
+.moon-glow {
+  position: fixed; top: 40px; right: 80px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ede9fe 0%, #c4b5fd 35%, rgba(124,58,237,0.25) 60%, transparent 75%);
+  box-shadow: 0 0 60px rgba(167,139,250,0.4), 0 0 120px rgba(124,58,237,0.2);
+  pointer-events: none; z-index: 0;
+  animation: moon-pulse 6s ease-in-out infinite;
+}
+.stars {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+}
+.star {
+  position: absolute; border-radius: 50%;
+  background: white;
+  animation: twinkle ease-in-out infinite;
+}
+@keyframes moon-pulse {
+  0%, 100% { box-shadow: 0 0 60px rgba(167,139,250,0.4), 0 0 120px rgba(124,58,237,0.2); }
+  50%       { box-shadow: 0 0 80px rgba(167,139,250,0.6), 0 0 160px rgba(124,58,237,0.35); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.4); }
+}
+
+/* ===== SHARED GLASS CARD ===== */
+.glass-card {
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius-card);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.glass-card:hover { transform: translateY(-3px); }
+
+/* ===== SPINNER ===== */
+.spinner {
+  width: 48px; height: 48px;
+  border: 3px solid rgba(255,255,255,0.15);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== THEME TRANSITION ===== */
+.app-bg {
+  transition: background 1s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative; min-height: 100vh;
+}
+
+/* ===== FADE IN ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up { animation: fadeInUp 0.55s cubic-bezier(0.34, 1.2, 0.64, 1) both; }
+.delay-1 { animation-delay: 0.07s; }
+.delay-2 { animation-delay: 0.14s; }
+.delay-3 { animation-delay: 0.21s; }
+.delay-4 { animation-delay: 0.28s; }
+.delay-5 { animation-delay: 0.35s; }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 99px; }
